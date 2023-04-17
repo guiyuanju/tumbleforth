@@ -9,6 +9,6 @@ org 0x7c00
 	mov dh, 0		; head
 	mov bx, 0x500	; destination addess
 	int 0x13
-	jmp 0x500
+	jmp 0:0x500
 times 510 -( $ - $$ ) db 0
 db 0x55, 0xaa

@@ -1,6 +1,5 @@
 BITS 16
 org 0x500
-	mov sp, 0	; setup hardware stack
 loop:
 	call readword
 	mov bp, curword

@@ -7,6 +7,7 @@ start:
 	mov ds, ax
 	mov es, ax
 	mov ss, ax
+	mov sp, 0		; setup hardware stack
 	mov ah, 0x02	; Function: Read Sectors From Drive
 	mov al, 2		; sector count
 	mov ch, 0		; cylinder
@@ -14,8 +15,8 @@ start:
 	mov dh, 0		; head
 	mov bx, 0x500	; destination addess
 	int 0x13
-	mov ax, 0x0003	; video mode 80x25
+	mov ax, 0x0003	; AH=0 AL=3: video mode 80x25
 	int 0x10
-	jmp 0x500
+	jmp 0:0x500
 times 510 -( $ - $$ ) db 0
 db 0x55, 0xaa

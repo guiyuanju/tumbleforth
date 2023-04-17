@@ -1,6 +1,6 @@
 BITS 16
 org 0x500
-	mov sp, 0	; setup hardware stack
+	cld			; make string instructions go in the "forward" direction
 loop:
 	call readword
 	mov di, curword
