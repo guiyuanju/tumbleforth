@@ -60,7 +60,7 @@ readkey:	; out: al=char
 .skip:
 	ret
 
-readword:	; resulting word in curword, null-terminated
+readword:	; resulting name in curword, null-terminated
 	mov bp, curword
 .loop1:	; skip whitespaces, first non-WS in AL
 	call readkey
@@ -75,7 +75,7 @@ readword:	; resulting word in curword, null-terminated
 	mov byte [bp], 0	; null-terminate
 	ret
 
-dictfind:	; in: dx=name bx=namelen out: bp=word-or-0
+dictfind:	; in: dx=name bx=namelen out: bp=entry-or-0
 	mov bp, dictionary
 .loop:
 	cmp bl, [bp+2]	; same length?
@@ -87,7 +87,7 @@ dictfind:	; in: dx=name bx=namelen out: bp=word-or-0
 	repz cmpsb
 	jz .ret			; match!
 .skip:
-	mov bp, [bp]	; next element
+	mov bp, [bp]	; next entry
 	cmp bp, 0
 	jnz .loop
 	; not found! bp is already 0, we can return
