@@ -14,7 +14,6 @@ printmsg:	; bp=msg
 .nonzero:
 	mov ah, 0x0e	; Function: Teletype output
 	mov bh, 0		; page number
-	mov bl, 0xf		; color: white
 	int 0x10
 	jmp printmsg
 times 500 db 0 ; ensure that we span across 2 sectors to test bootloader
