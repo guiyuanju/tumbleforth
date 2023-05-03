@@ -105,12 +105,11 @@ would look like this:
         mov eax, 1  ; exit
         int 0x80
 
-You can assemble this with `“nasm -f elf64 noop.asm &amp;&amp; ld -o noop
-noop.o”`. The resulting `noop` executable will efficiently do nothing and
-exit. How to read this? The first 3 lines are boilerplate. The linker[^3]
-(`ld`) looks at a global symbol named `_start` to set as the ELF
-entry point. The `_start:` line is the definition of a label, which we
-can see as function names.
+You can assemble this with `“nasm -f elf64 noop.asm && ld -o noop noop.o”`. The
+resulting `noop` executable will efficiently do nothing and exit. How to read
+this? The first 3 lines are boilerplate. The linker[^3] (`ld`) looks at a
+global symbol named `_start` to set as the ELF entry point. The `_start:` line
+is the definition of a label, which we can see as function names.
 
 The last 2 lines go together. `“mov eax, 1”`[^4] copies the constant
 ("immediate" in assembler talk) value `1` (the exit syscall ID) into register
