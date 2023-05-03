@@ -161,7 +161,7 @@ prefer that order. More on this later.
 [^6]: With the contents having been loaded from the bootloader.
 [^7]: "jb” means “jump if dest operand is below source operand”.
 
-[srctgz]: 04-wordsshell.tar.gz
+[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/04-wordsshell.tar.gz
 [prev]: 03-onesector.html
 [nextup]: 05-dolookup.html
 [basic]: https://en.wikipedia.org/wiki/BASIC_interpreter

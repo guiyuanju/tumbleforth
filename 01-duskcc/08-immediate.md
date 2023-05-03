@@ -209,6 +209,10 @@ for your mercy, and let’s discover the brave new world of Dusk OS!
 
 *[Next: Buy this story arc from the home page!](/)*
 
+or, if you're reading this from the purchased bundle:
+
+*[Next: From Dusk Till C][nextup]*
+
 [^1]: Remember, you’re Tank! You ain’t some cog in the machine, machines bend
 to your will!
 [^2]: For example, the string literal.
@@ -221,9 +225,9 @@ to your will!
 [^9]: and I’f be very happy if you were! Let me know if you’re stuck at some
 point.
 
-[srctgz]: 07-babywalk.tar.gz
-[prev]: 06-taletwostacks.html
-[nextup]: 08-immediate.html
+[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/08-immediate.tar.gz
+[prev]: 07-babywalk.html
+[nextup]: 09-dusktillc.html
 [starting]: https://www.forth.com/starting-forth/
 [gforth]: https://gforth.org/
 [jonesforth]: https://github.com/nornagon/jonesforth

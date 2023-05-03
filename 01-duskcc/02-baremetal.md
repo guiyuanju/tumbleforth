@@ -241,7 +241,7 @@ world of Forth, which OSdev doesn’t cover.
 
 [^16]: Although I’d be happy if it did!
 
-[srctgz]: 02-baremetal.tar.gz
+[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/02-baremetal.tar.gz
 [prev]: 01-buckleup.html
 [nextup]: 03-onesector.html
 [qemu]: https://www.qemu.org/

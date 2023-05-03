@@ -1,3 +1,4 @@
 *.o
 *.img
-/website
+*.tar.gz
+/*/*.html

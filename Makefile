@@ -7,32 +7,32 @@ ARTICLES_WITH_TGZ = \
 	01-duskcc/05-dolookup \
 	01-duskcc/06-taletwostacks \
 	01-duskcc/07-babywalk \
-	01-duskcc/08-immediate
+	01-duskcc/08-immediate \
+	01-duskcc/09-dusktillc
 ARTICLES = \
 	$(ARTICLES_WITH_TGZ)
 
-OUTDIR = website
-OUTHTML = $(addprefix $(OUTDIR)/, $(addsuffix .html, $(ARTICLES)))
-OUTTGZ = $(addprefix $(OUTDIR)/, $(addsuffix .tar.gz, $(ARTICLES_WITH_TGZ)))
-ALLCSS = $(OUTDIR)/main.css $(addprefix $(OUTDIR)/, $(addsuffix /main.css, $(STORY_ARCS)))
+BUNDLEDIR = bundles
+OUTHTML = $(addsuffix .html, $(ARTICLES))
+OUTTGZ = $(addsuffix .tar.gz, $(ARTICLES_WITH_TGZ))
+STORIESTGZ = $(addprefix $(BUNDLEDIR)/, $(addsuffix .tar.gz, $(STORY_ARCS)))
 
 .PHONY: all
-all: $(OUTHTML) $(OUTTGZ) $(ALLCSS) $(OUTDIR)/index.html
+all: $(OUTHTML) $(OUTTGZ)
 
-$(OUTDIR)/index.html: index.html
-	cp $< $@
+.PHONY: bundles
+bundles: $(OUTHTML) $(STORIESTGZ)
 
-$(ALLCSS): main.css
-	mkdir -p `dirname $@`
-	cp main.css $@
+$(STORIESTGZ): $(BUNDLEDIR)/%.tar.gz: %
+	mkdir -p $(BUNDLEDIR)
+	tar zcf $@ --exclude "*.tar.gz" $<
 
-$(OUTHTML): $(OUTDIR)/%.html: %.md
-	mkdir -p `dirname $@`
+$(OUTHTML): %.html: %.md
 	markdown_py -x footnotes $< | cat header.html - footer.html > $@
 
-$(OUTTGZ): $(OUTDIR)/%.tar.gz: %
+$(OUTTGZ): %.tar.gz: %
 	tar czf $@ $<
 
 .PHONY: clean
 clean:
-	rm -rf website
+	rm -f $(OUTHTML) $(OUTTGZ) $(STORIESTGZ)

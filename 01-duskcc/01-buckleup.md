@@ -50,7 +50,7 @@ an amd64 machine:
 
     $ objdump -d buckleup
     ...
-    0000000000001129 &lt;foo&gt;:
+    0000000000001129 <foo>:
         1129:       55                      push   %rbp
         112a:       48 89 e5                mov    %rsp,%rbp
         112d:       89 7d fc                mov    %edi,-0x4(%rbp)
@@ -60,12 +60,12 @@ an amd64 machine:
         1139:       01 d0                   add    %edx,%eax
         113b:       5d                      pop    %rbp
         113c:       c3                      ret
-    000000000000113d &lt;main&gt;:
+    000000000000113d <main>:
         113d:       55                      push   %rbp
         113e:       48 89 e5                mov    %rsp,%rbp
         1141:       be 0c 00 00 00          mov    $0xc,%esi
         1146:       bf 2a 00 00 00          mov    $0x2a,%edi
-        114b:       e8 d9 ff ff ff          call   1129 &lt;foo&gt;
+        114b:       e8 d9 ff ff ff          call   1129 <foo>
         1150:       5d                      pop    %rbp
         1151:       c3                      ret
     ...
@@ -159,13 +159,13 @@ With everything cleared up, let's look at our new ELF dump:
 
     buckleup:     file format elf64-x86-64
     Disassembly of section .text:
-    0000000000401000 &lt;foo&gt;:
+    0000000000401000 <foo>:
       401000:       01 c3                   add    %eax,%ebx
       401002:       c3                      ret
-    0000000000401003 &lt;_start&gt;:
+    0000000000401003 <_start>:
       401003:       b8 2a 00 00 00          mov    $0x2a,%eax
       401008:       bb 0c 00 00 00          mov    $0xc,%ebx
-      40100d:       e8 ee ff ff ff          call   401000 &lt;foo&gt;
+      40100d:       e8 ee ff ff ff          call   401000 <foo>
       401012:       b8 01 00 00 00          mov    $0x1,%eax
       401017:       cd 80                   int    $0x80
 
@@ -212,7 +212,7 @@ we'll talk later.
 
 [collapseos]: http://collapseos.org
 [duskos]: http://duskos.org
-[srctgz]: 01-buckleup.tar.gz
+[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/01-buckleup.tar.gz
 [elf]: https://en.wikipedia.org/wiki/Executable_and_Linkable_Format
 [ccall]: https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI
 [nasm]: https://www.nasm.us/

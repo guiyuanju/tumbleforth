@@ -183,7 +183,7 @@ unfinished, and thus broken. With no `ret` to stop the call chain, calling the
 broken word will result in executing uninitialized memory, which means
 “fireworks!”. Our baby Forth isn’t mistake-friendly!
 
-[srctgz]: 07-babywalk.tar.gz
+[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/07-babywalk.tar.gz
 [prev]: 06-taletwostacks.html
 [nextup]: 08-immediate.html
 [brad]: https://www.bradrodriguez.com/papers/moving1.htm
