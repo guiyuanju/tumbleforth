@@ -134,7 +134,7 @@ let's have our assembler `buckleup` executable:
         int 0x80
 
 You can see that the boilerplate part stays the same. See how it's not plagued
-by crappy boilerplate around it and that registers can be nicely used like
+by crappy mangling fluff around it and that registers can be nicely used like
 variables? Yeah, it can be as simple as this. Try it, you’ll see that it
 correctly returns 54 as the error code.
 

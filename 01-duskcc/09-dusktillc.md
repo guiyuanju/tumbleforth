@@ -292,6 +292,12 @@ compiler, when comes the time of generating the code.
 
 *The source code for our toy assembler can be [downloaded here][srctgz]*
 
+## Going further
+
+We won't go further, assembler-wise, in this story arc. If you wish to explore
+this subject further, I recommend you a [good tool to help you visualize x86
+encoding][x86enc].
+
 ## Up next
 
 In the next article, we’ll set aside our shiny new assembler for a while as we
@@ -329,3 +335,4 @@ the operands is always “direct”. `reg` is the one.
 [hal]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/hal.txt
 [brad]: https://www.bradrodriguez.com/papers/moving1.htm
 [i386ref]: https://css.csail.mit.edu/6.858/2014/readings/i386.pdf
+[x86enc]: https://www-user.tu-chemnitz.de/~heha/hsn/chm/x86.chm/x86.htm
