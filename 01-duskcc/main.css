@@ -18,3 +18,11 @@ table td, table th {
 blockquote {
   font-style: italic;
 }
+
+code {
+  background-color: #eeeeee
+}
+
+pre code {
+  display: block;
+}

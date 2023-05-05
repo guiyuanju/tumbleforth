@@ -303,6 +303,8 @@ encoding][x86enc].
 In the next article, we’ll set aside our shiny new assembler for a while as we
 tackle the first part of a C compiler by building a tokenizer.
 
+*[Next: Feeding the beast][nextup]*
+
 [^1]: PC build takes a little while. This is because I insist on using Dusk’s
 tools to build the destination FAT12 filesystem rather than POSIX ones, and
 those tools have to run through Dusk’s POSIX VM which is pretty slow. Every
@@ -327,6 +329,7 @@ the operands is always “direct”. `reg` is the one.
 
 [srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/09-dusktillc.tar.gz
 [prev]: 08-immediate.html
+[nextup]: 10-beast.html
 [dusk]: http://duskos.org/
 [iter]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/iter.txt
 [usage]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage.txt
