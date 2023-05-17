@@ -80,7 +80,7 @@ process is:
 3. Stop the loop when a whitespace is encountered.
 
 You have a working loop! … for a certain definition of “working”. Being
-directly wired to they keyboard, without any line editing mechanism, makes the
+directly wired to the keyboard, without any line editing mechanism, makes the
 system very difficult to use. But for now, this will have to do because it will
 be a while before we add a line buffer.
 

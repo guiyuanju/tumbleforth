@@ -63,7 +63,7 @@ To avoid making words too heavy, we don't bother commenting the stack status at
 each step. However, Dusk has the habit of documenting stack status at particular
 points:
 
-1. Right after the beginning of the loop
+1. Right after the beginning of a loop.
 2. Sometimes at the end of a loop. Especially in cases where there is more than
    one exit point for the loop, for example in `begin..while..repeat`, in which
    exit points can have different stack status!
@@ -105,7 +105,7 @@ struct, is provided automatically by structbinds, so for us, the effective word
 signature is `( -- c )`.
 
 The `:getc` word yields the character at current stream position and then
-advance this position by 1. If the end of the stream has been reached, -1 is
+advances this position by 1. If the end of the stream has been reached, -1 is
 returned. Therefore, we can reimplement (badly), the `:spit` method above thus:
 
     : myspit ( -- )
@@ -119,9 +119,9 @@ you can do `0 file :seek`.
 
 ## Tokenizer API
 
-What we'll want to build is a word that, when called, yields either the next
-token, as a string, from `file`. If we've reached the end of the file, we yield
-zero. Let's call this word `nextt ( -- str-or-0 )` (for "next token").
+What we'll want to build is a word that, when called, yields the next token, as
+a string, from `file`. If we've reached the end of the file, we yield zero.
+Let's call this word `nextt ( -- str-or-0 )` (for "next token").
 
 Let's start roughly and yield our stream line by line, leveraging
 `IO :readline`:
@@ -147,7 +147,7 @@ whitespace? Let's start a new `tok.fs` unit with this utility:
 
     : isWS? ( c -- f ) SPC <= ;
 
-`SPC` is a system constant for $20. In signatures, `f` means "flag" (0 or 1).
+`SPC` is a system constant for `$20`. In signatures, `f` means "flag" (0 or 1).
 
 Then, all we need is a buffer and a loop:
 

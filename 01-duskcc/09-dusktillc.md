@@ -1,4 +1,4 @@
-# [Tumble Forth](/): The Unbearable Immediateness of Compiling
+# [Tumble Forth](/): From Dusk Till C
 
 We now know the [secret ingredients that make Forths alive][prev], but we won’t
 go all the way to a full Forth because it would be much less interesting than
@@ -66,7 +66,7 @@ prompt.
 
 For this story arc, we’ll make the filesystem root our workspace. We’ll write
 our work in files at the root filesystem and then load them in Dusk. Let’s test
-that this work by creating a file called `myasm.fs` in the `fs/` subfolder in
+that this works by creating a file called `myasm.fs` in the `fs/` subfolder in
 Dusk’s source code, with this content:
 
     ." Hello Dusk!\n"
@@ -240,7 +240,7 @@ First of all, let’s have useful constants:
 
 We’ll use these constants as arguments to our API. Now, the tricky part is to
 elegantly express the “use `EAX` as a direct destination and use `ESI` as an
-indirect source`”` command to the `add` instruction. Dusk’s i386 assembler has
+indirect source” command to the `add` instruction. Dusk’s i386 assembler has
 such an API, but the scope of this subject is too wide for this story arc.
 We’ll defer this to another story arc and go with a brutally simple, albeit
 ugly, API: specifying the form in the word name.
@@ -296,7 +296,7 @@ compiler, when comes the time of generating the code.
 
 We won't go further, assembler-wise, in this story arc. If you wish to explore
 this subject further, I recommend you a [good tool to help you visualize x86
-encoding][x86enc].
+encoding][x86enc]. Then, you can of course take a look at Dusk's i386 assembler.
 
 ## Up next
 
