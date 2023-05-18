@@ -293,9 +293,9 @@ change significantly. Wanna try?
 
 ## Up next
 
-In the next and last chapter of this story arc, we build a parser and, with the
-help of the assembler and tokenizer, will be able to compile the `foo` function
-to an executable i386 word!
+In the [next and last chapter][upnext] of this story arc, we build a parser
+and, with the help of the assembler and tokenizer, will be able to compile the
+`foo` function to an executable i386 word!
 
 [^1]: I won't be explaining the struct system in details in this article. You're
 welcome to read the docs about it, of course, but it's not critical. Suffice it
@@ -313,6 +313,7 @@ foo.c. Because our tokenizer is minimal, we can afford to stay simple.
 
 [srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/10-beast.tar.gz
 [prev]: 09-dusktillc.html
+[upnext]: 11-eye.html
 [usage]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage.txt
 [struct]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/struct.txt
 [io]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/sys/io.txt

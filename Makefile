@@ -9,7 +9,8 @@ ARTICLES_WITH_TGZ = \
 	01-duskcc/07-babywalk \
 	01-duskcc/08-immediate \
 	01-duskcc/09-dusktillc \
-	01-duskcc/10-beast
+	01-duskcc/10-beast \
+	01-duskcc/11-eye
 ARTICLES = \
 	$(ARTICLES_WITH_TGZ)
 
