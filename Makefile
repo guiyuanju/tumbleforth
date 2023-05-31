@@ -14,20 +14,11 @@ ARTICLES_WITH_TGZ = \
 ARTICLES = \
 	$(ARTICLES_WITH_TGZ)
 
-BUNDLEDIR = bundles
 OUTHTML = $(addsuffix .html, $(ARTICLES))
 OUTTGZ = $(addsuffix .tar.gz, $(ARTICLES_WITH_TGZ))
-STORIESTGZ = $(addprefix $(BUNDLEDIR)/, $(addsuffix .tar.gz, $(STORY_ARCS)))
 
 .PHONY: all
 all: $(OUTHTML) $(OUTTGZ)
-
-.PHONY: bundles
-bundles: $(OUTHTML) $(STORIESTGZ)
-
-$(STORIESTGZ): $(BUNDLEDIR)/%.tar.gz: %
-	mkdir -p $(BUNDLEDIR)
-	tar zcf $@ --exclude "*.tar.gz" $<
 
 $(OUTHTML): %.html: %.md
 	markdown_py -x footnotes $< | cat header.html - footer.html > $@
@@ -37,4 +28,4 @@ $(OUTTGZ): %.tar.gz: %
 
 .PHONY: clean
 clean:
-	rm -f $(OUTHTML) $(OUTTGZ) $(STORIESTGZ)
+	rm -f $(OUTHTML) $(OUTTGZ)

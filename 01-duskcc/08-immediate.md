@@ -198,18 +198,8 @@ developed in [Dusk OS][dusk], which is a Forth. Now that we know how to build a
 Forth, we’ll enter Dusk’s world with a pretty good understanding of how it
 works underneath. No more secrets.
 
-This is also the end of this story arc’s “taster”. The rest
-of the arc will be behind a paywall. If I’ve managed to draw your interest,
-good! There’s more of that coming. Otherwise, too bad, I don’t think the rest
-of the arc will be of interest to you, it’s going to develop in the same
-fashion as its beginning.
-
 So, let’s leave that little Forth there, don’t listen to it whimpering, calling
 for your mercy, and let’s discover the brave new world of Dusk OS!
-
-*[Next: Buy this story arc from the home page!](/)*
-
-or, if you're reading this from the purchased bundle:
 
 *[Next: From Dusk Till C][nextup]*
 
