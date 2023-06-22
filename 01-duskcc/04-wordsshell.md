@@ -154,7 +154,7 @@ complex than a Forth. If you end up on that path, come back here! We have a
 Forth to write.
 [^2]: That’s the key word here. A majority of the possible combinations lead to
 abominations.
-[^3]: In traditional Forths, steps 2 and 3 are inverted, but I personally
+[^3]: In traditional Forths, steps 2 and 4 are inverted, but I personally
 prefer that order. More on this later.
 [^4]: We’ll see what it is later.
 [^5]: Also for later.
