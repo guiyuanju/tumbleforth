@@ -1,5 +1,5 @@
 STORY_ARCS = 01-duskcc
-ARTICLES_WITH_TGZ = \
+ARTICLES = \
 	01-duskcc/01-buckleup \
 	01-duskcc/02-baremetal \
 	01-duskcc/03-onesector \
@@ -11,21 +11,15 @@ ARTICLES_WITH_TGZ = \
 	01-duskcc/09-dusktillc \
 	01-duskcc/10-beast \
 	01-duskcc/11-eye
-ARTICLES = \
-	$(ARTICLES_WITH_TGZ)
 
 OUTHTML = $(addsuffix .html, $(ARTICLES))
-OUTTGZ = $(addsuffix .tar.gz, $(ARTICLES_WITH_TGZ))
 
 .PHONY: all
-all: $(OUTHTML) $(OUTTGZ)
+all: $(OUTHTML)
 
 $(OUTHTML): %.html: %.md
 	markdown_py -x footnotes $< | cat header.html - footer.html > $@
 
-$(OUTTGZ): %.tar.gz: %
-	tar czf $@ $<
-
 .PHONY: clean
 clean:
-	rm -f $(OUTHTML) $(OUTTGZ)
+	rm -f $(OUTHTML)

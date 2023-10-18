@@ -95,7 +95,7 @@ documentation for a word will often reference those names. For example, for
 
 ## Registers are getting tight
 
-If you look at the [Parameter stack I’ve implemented for you][srctgz], you’ll
+If you look at the [Parameter stack I’ve implemented for you][src], you’ll
 see that I assigned `PS` to the `BP` register, initializing it to 0xf800[^6].
 This means that across the whole code, this register’s value must be preserved
 at all times. So far, we had enough registers to go around merrily, without
@@ -280,7 +280,7 @@ personal convention.
 used.
 [^11]: In Forth speak, the “!” symbol means “store”.
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/06-taletwostacks.tar.gz
+[src]: https://git.sr.ht/~vdupras/tumbleforth
 [prev]: 05-dolookup.html
 [nextup]: 07-babywalk.html
 [ccall]: https://en.wikipedia.org/wiki/X86_calling_conventions

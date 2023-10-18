@@ -290,7 +290,7 @@ You can now see, with `.S`, that we don’t leak to `PS` anymore! This completes
 our extremely minimal i386 assembler. We’ll be able to use it in our C
 compiler, when comes the time of generating the code.
 
-*The source code for our toy assembler can be [downloaded here][srctgz]*
+*The source code for our toy assembler can be [downloaded here][src]*
 
 ## Going further
 
@@ -327,7 +327,7 @@ operands. For example, `“add [esi], [eax]”` is impossible. Therefore, one of
 the operands is always “direct”. `reg` is the one.
 [^6]: Let’s ignore the imm8 optimization for now.
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/09-dusktillc.tar.gz
+[src]: https://git.sr.ht/~vdupras/tumbleforth
 [prev]: 08-immediate.html
 [nextup]: 10-beast.html
 [dusk]: http://duskos.org/

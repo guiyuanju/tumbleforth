@@ -47,7 +47,7 @@ so you might as well get used to it.
 
 All Forths start with a system dictionary which is often assembled in their
 predefined structure directly in the code. If you look at the [implementation
-I’ve written for you][srctgz], you’ll see that this is what I’ve done too,
+I’ve written for you][src], you’ll see that this is what I’ve done too,
 starting at the `“; Dictionary”` comment. Let’s look at the first entry
 (`hellomsg` isn’t part of the dictionary entry):
 
@@ -190,7 +190,7 @@ centered around colors!
 word “user” really doesn’t convey how intensely the creativity of the person at
 the keyboard is being solicited. You’re like Tank in the Matrix!
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/05-dolookup.tar.gz
+[src]: https://git.sr.ht/~vdupras/tumbleforth
 [prev]: 04-wordsshell.html
 [nextup]: 06-taletwostacks.html
 [ll]: https://en.wikipedia.org/wiki/Linked_list

@@ -59,11 +59,11 @@ have to worry about CHS addressing for now as we will always read from cylinder
 
 *We’re about to start talking about code. Up until now, all code was inlined in
 the articles, but it’s becoming too voluminous for this. The code associated
-with this article is available in [a tarball][srctgz] which you should use in
-order to follow along.*
+with this article is available in [Tumble Forth's git repository][src] which
+you should use in order to follow along.*
 
 We have a source? We have a destination? Then we know what to do, let’s write
-it. Oh wait, [I wrote it for you already][srctgz]. If you run this (with `make
+it. Oh wait, [I wrote it for you already][src]. If you run this (with `make
 run`), you’ll have a result similar to the previous “Hello World!”, but this
 time, the code that’s executed comes from the second sector of the disk.
 
@@ -147,7 +147,7 @@ number would need to be 0xaa55 to have the intended effect.
 [^6]: You think that’s complicated? Just wait until you try to get in protected
 mode!
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/03-onesector.tar.gz
+[src]: https://git.sr.ht/~vdupras/tumbleforth
 [prev]: 02-baremetal.html
 [nextup]: 04-wordsshell.html
 [sectorforth]: https://github.com/cesarblum/sectorforth

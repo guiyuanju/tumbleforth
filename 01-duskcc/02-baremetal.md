@@ -69,7 +69,8 @@ Enough babbling, let’s flex our fingers and get going.
 
 ## Hello World
 
-*Code in this article is also available in [a tarball][srctgz].*
+*Code in this article is also available in
+[Tumble Forth's git repository][src].*
 
 We’re going to print “Hello World!” on a bare metal PC using BIOS functions
 through a boot sector we’ll assemble using NASM. The listing is so simple that
@@ -246,7 +247,7 @@ world of Forth, which OSdev doesn’t cover.
 
 [^16]: Although I’d be happy if it did!
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/02-baremetal.tar.gz
+[src]: https://git.sr.ht/~vdupras/tumbleforth
 [prev]: 01-buckleup.html
 [nextup]: 03-onesector.html
 [qemu]: https://www.qemu.org/

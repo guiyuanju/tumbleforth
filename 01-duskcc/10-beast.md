@@ -311,7 +311,6 @@ foo.c. Because our tokenizer is minimal, we can afford to stay simple.
 [^6]: it only works for a single character.
 [^7]: a structbind to the `Scratchpad` struct.
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/10-beast.tar.gz
 [prev]: 09-dusktillc.html
 [upnext]: 11-eye.html
 [usage]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage.txt

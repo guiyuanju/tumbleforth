@@ -59,7 +59,7 @@ dictionary entry with a name inside parentheses, such as `(br)`, `(?br)`,
 more compiled parameter next to them. But providing that we follow their
 argument structure, they can be written in a word definition.
 
-If you look at [the implementation I’ve written for you][srctgz], you’ll see
+If you look at [the implementation I’ve written for you][src], you’ll see
 that I’ve added a new `litn` routine. Although it’s not wrapped in a word[^3],
 it’s what we could call a “parens word". Its goal is to read the parameter that
 has been written next to its call and push it to `PS`. How do we access this
@@ -215,7 +215,7 @@ to your will!
 [^9]: and I’f be very happy if you were! Let me know if you’re stuck at some
 point.
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/08-immediate.tar.gz
+[src]: https://git.sr.ht/~vdupras/tumbleforth
 [prev]: 07-babywalk.html
 [nextup]: 09-dusktillc.html
 [starting]: https://www.forth.com/starting-forth/

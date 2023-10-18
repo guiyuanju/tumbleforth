@@ -34,7 +34,7 @@ this data properly so that it can be reused where it must.
 In Forth speak, adding something to that heap is called “write” and the
 associated symbol for its action is “,” (the comma).
 
-If you look at [the implementation I’ve written for you][srctgz], you’ll see
+If you look at [the implementation I’ve written for you][src], you’ll see
 that I’ve added a new `here` variable which is initialized with the value of
 the `herestart` label, which is simply placed at the very end of the code[^3].
 
@@ -183,7 +183,7 @@ unfinished, and thus broken. With no `ret` to stop the call chain, calling the
 broken word will result in executing uninitialized memory, which means
 “fireworks!”. Our baby Forth isn’t mistake-friendly!
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/07-babywalk.tar.gz
+[src]: https://git.sr.ht/~vdupras/tumbleforth
 [prev]: 06-taletwostacks.html
 [nextup]: 08-immediate.html
 [brad]: https://www.bradrodriguez.com/papers/moving1.htm

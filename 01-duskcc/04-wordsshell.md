@@ -56,7 +56,7 @@ interactive.
 
 Our input stream will, for now, feed itself directly from the horse’s mouth:
 the keyboard. As you can see from the [implementation I’ve written for
-you][srctgz], the BIOS makes it quite straightforward.
+you][src], the BIOS makes it quite straightforward.
 
 If we begin reading the code at the `loop` label in `kernel.asm`, we see that
 `readword` is repeatedly called, and if we look at that routine, we see that
@@ -161,7 +161,7 @@ prefer that order. More on this later.
 [^6]: With the contents having been loaded from the bootloader.
 [^7]: "jb” means “jump if dest operand is below source operand”.
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/04-wordsshell.tar.gz
+[src]: https://git.sr.ht/~vdupras/tumbleforth
 [prev]: 03-onesector.html
 [nextup]: 05-dolookup.html
 [basic]: https://en.wikipedia.org/wiki/BASIC_interpreter

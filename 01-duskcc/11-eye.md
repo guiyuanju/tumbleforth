@@ -20,7 +20,7 @@ hardcode for the `int` type. Therefore, all we need to do is to consume the
 token and assert that it's `int`.
 
 This task is of course trivial, but what is less trivial is to design the API
-for our C compiler. [My proposition][srctgz] is this, which you can put in a
+for our C compiler. [My proposition][src] is this, which you can put in a
 new unit called `mycc.fs`:
 
     ?f<< myasm.fs
@@ -229,6 +229,6 @@ generation, using an Abstract Syntax Tree representation of the code in between.
 We don't (DuskCC doesn't either). We generate code directly as we parse. It
 comes with a few drawbacks, but results in a much simpler code.
 
-[srctgz]: https://tumbleforth.hardcoded.net/01-duskcc/11-eye.tar.gz
+[src]: https://git.sr.ht/~vdupras/tumbleforth
 [prev]: 10-beast.html
 [str]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/str.txt
