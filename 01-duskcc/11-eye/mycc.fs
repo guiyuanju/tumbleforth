@@ -15,7 +15,8 @@ create args ARGSLEN allot
     drop repeat ( a tok )
   S" )" expect 0 swap c! ;
 : parseExpression ( -- )
-  nextt args sfind nextt S" +" expect nextt args sfind ( idx1 idx2 )
+  nextt args sfind assert nextt S" +" expect
+  nextt args sfind assert ( idx1 idx2 )
   ?swap 1 = assert 0 = assert ( )
   eax esi addr[], ;
 : parseStatement ( -- )
