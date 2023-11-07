@@ -27,7 +27,7 @@ subfolder in the same way as `make pcrun`.
 
 ## Strings
 
-Our tokenizer will yield tokens as [strings][usage]. Strings are a series of
+Our tokenizer will yield tokens as [strings][litdoc]. Strings are a series of
 contiguous bytes in memory preceded by a "length" field, which is one byte in
 size. When we refer to a string, we refer to the address of the "length" field.
 
@@ -313,10 +313,9 @@ foo.c. Because our tokenizer is minimal, we can afford to stay simple.
 
 [prev]: 09-dusktillc.html
 [upnext]: 11-eye.html
-[usage]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage.txt
-[struct]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/struct.txt
+[litdoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/lit.txt
+[struct]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/ns.txt
 [io]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/sys/io.txt
 [file]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/sys/file.txt
 [alloc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/alloc.txt
 [scratch]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/scratch.txt
-

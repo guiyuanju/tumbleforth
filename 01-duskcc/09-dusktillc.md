@@ -16,7 +16,7 @@ Printing a literal in hexadecimal is done with the `.x` word.
 4. No support for decimals.
 5. `DO..LOOP` changes to `for2..next` because Dusk has [fancy support for
 iterators][iter].
-6. `VARIABLE` changes to `value` with what Dusk calls [“to” semantics][usage].
+6. `VARIABLE` changes to `value` with what Dusk calls [“to” semantics][todoc].
 7. The [text editor][ged] is completely different.
 
 You can of course read [Dusk’s documentation][duskdoc] which will tell you all
@@ -331,8 +331,8 @@ the operands is always “direct”. `reg` is the one.
 [prev]: 08-immediate.html
 [nextup]: 10-beast.html
 [dusk]: http://duskos.org/
-[iter]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/iter.txt
-[usage]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage.txt
+[iter]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/iter.txt
+[todoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/bind.txt
 [ged]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/text/ged.txt
 [duskdoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/index.txt
 [hal]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/hal.txt
