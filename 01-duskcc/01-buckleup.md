@@ -32,7 +32,7 @@ compiled and then ran?
     }
 
 *Code in this article is also available in
-[Tumble Forth's git repository][src].*
+[Tumble Forth's git repository][gitrepo].*
 
 So, you know that you can save this to `buckleup.c`, then run `cc -o buckleup
 buckleup.c` and then run the resulting `./buckleup` executable, which will exit
@@ -212,7 +212,7 @@ we'll talk later.
 
 [collapseos]: http://collapseos.org
 [duskos]: http://duskos.org
-[src]: https://git.sr.ht/~vdupras/tumbleforth
+[gitrepo]: https://git.sr.ht/~vdupras/tumbleforth
 [elf]: https://en.wikipedia.org/wiki/Executable_and_Linkable_Format
 [ccall]: https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI
 [nasm]: https://www.nasm.us/

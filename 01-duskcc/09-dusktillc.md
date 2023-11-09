@@ -321,7 +321,7 @@ operands. For example, `“add [esi], [eax]”` is impossible. Therefore, one of
 the operands is always “direct”. `reg` is the one.
 [^5]: Let’s ignore the imm8 optimization for now.
 
-[src]: https://git.sr.ht/~vdupras/tumbleforth
+[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/09-dusktillc
 [prev]: 08-immediate.html
 [nextup]: 10-beast.html
 [dusk]: http://duskos.org/

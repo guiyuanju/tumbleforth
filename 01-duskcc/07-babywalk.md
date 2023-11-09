@@ -183,7 +183,7 @@ unfinished, and thus broken. With no `ret` to stop the call chain, calling the
 broken word will result in executing uninitialized memory, which means
 “fireworks!”. Our baby Forth isn’t mistake-friendly!
 
-[src]: https://git.sr.ht/~vdupras/tumbleforth
+[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/07-babywalk
 [prev]: 06-taletwostacks.html
 [nextup]: 08-immediate.html
 [brad]: https://www.bradrodriguez.com/papers/moving1.htm

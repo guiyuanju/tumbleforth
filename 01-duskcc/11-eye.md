@@ -231,6 +231,6 @@ generation, using an Abstract Syntax Tree representation of the code in between.
 We don't (DuskCC doesn't either). We generate code directly as we parse. It
 comes with a few drawbacks, but results in a much simpler code.
 
-[src]: https://git.sr.ht/~vdupras/tumbleforth
+[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/11-eye
 [prev]: 10-beast.html
 [str]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/str.txt

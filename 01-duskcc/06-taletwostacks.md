@@ -280,7 +280,7 @@ personal convention.
 used.
 [^11]: In Forth speak, the “!” symbol means “store”.
 
-[src]: https://git.sr.ht/~vdupras/tumbleforth
+[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/06-taletwostacks
 [prev]: 05-dolookup.html
 [nextup]: 07-babywalk.html
 [ccall]: https://en.wikipedia.org/wiki/X86_calling_conventions

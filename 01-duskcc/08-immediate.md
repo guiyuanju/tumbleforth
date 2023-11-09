@@ -213,7 +213,7 @@ to your will!
 [^9]: and I’d be very happy if you were! Let me know if you’re stuck at some
 point.
 
-[src]: https://git.sr.ht/~vdupras/tumbleforth
+[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/08-immediate
 [prev]: 07-babywalk.html
 [nextup]: 09-dusktillc.html
 [starting]: https://www.forth.com/starting-forth/

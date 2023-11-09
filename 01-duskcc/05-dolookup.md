@@ -190,7 +190,7 @@ centered around colors!
 word “user” really doesn’t convey how intensely the creativity of the person at
 the keyboard is being solicited. You’re like Tank in the Matrix!
 
-[src]: https://git.sr.ht/~vdupras/tumbleforth
+[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/05-dolookup
 [prev]: 04-wordsshell.html
 [nextup]: 06-taletwostacks.html
 [ll]: https://en.wikipedia.org/wiki/Linked_list
