@@ -14,7 +14,7 @@ Tokenization in C is slightly more complex than tokenization in Forth:
 whitespaces **and** symbols are token boundaries. For example, `"return a+b;"`
 yields tokens `"return"`, `"a"`, `"+"`, `"b"` and `";"`.
 
-You'll see in this article that the actual logic for doing so it almost trivial,
+You'll see in this article that the actual logic for doing so is almost trivial,
 hardly enough to be worth a whole article. However, to build this API, we'll
 need to leverage mechanisms in Dusk that are not trivial and this article will
 walk you through them.
