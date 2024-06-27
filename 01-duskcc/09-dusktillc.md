@@ -13,11 +13,10 @@ conventions, with a few caveats:
 3. There is no `HEX/DEC` mode. Hexadecimal literals are prefixed with `$`, like
 in `$1234abcd`. There is also support for character literals like `‘X’`.
 Printing a literal in hexadecimal is done with the `.x` word.
-4. No support for decimals.
-5. `DO..LOOP` changes to `for2..next` because Dusk has [fancy support for
+4. `DO..LOOP` changes to `for2..next` because Dusk has [fancy support for
 iterators][iter].
-6. `VARIABLE` changes to `value` with what Dusk calls [“to” semantics][todoc].
-7. The [text editor][ged] is completely different.
+5. `VARIABLE` changes to `value` through [Big Moustache][bm].
+6. The [text editor][ged] is completely different.
 
 You can of course read [Dusk’s documentation][duskdoc] which will tell you all
 you need to know, but you don’t have to. Your knowledge from having read
@@ -60,32 +59,33 @@ assembler.
 
 ## Pitching your tent at Dusk
 
-Let’s prepare our stuff.  First, make sure that you can run the i386 version of
-Dusk. Running `make pcrun` should result in QEMU launching with a Dusk OS
-prompt.
+Let’s prepare our stuff. First, make sure that you can run the i386 version of
+Dusk. If you're on an Intel CPU on a host OS that allows [usermode
+Dusk][usermode] to run, it's the best option. Run the dusk-curses flavor.
 
-In addition to that, you should install [mtools][mtools]. Dusk's PC image
-builds and runs fine without it, but it won't pick up extra files in `fs/`
-root, as you're about to do. With `mtools` installed, it will.
+Otherwise, your other option would be emulating a PC with QEMU. This can be
+done easily through the [Dusk deployments][deployments] package.
+
+For this to work, you'll need both QEMU and [mtools][] installed. Then, go in
+the pc-piix subfolder and run make emul.
 
 For this story arc, we’ll make the filesystem root our workspace. We’ll write
 our work in files at the root filesystem and then load them in Dusk. Let’s test
 that this works by creating a file called `myasm.fs` in the `fs/` subfolder in
 Dusk’s source code, with this content:
 
-    ." Hello Dusk!\n"
+    ."Hello Dusk!\n"
 
-Then, run `make pcrun` again and at prompt, type `”f<< myasm.fs”`. You get the
-message? Good! We’re ready to build our barebone i386 assembler.
+Then, run Dusk and at prompt, type `”f<< myasm.fs”`. You get the message? Good!
+We’re ready to build our barebone i386 assembler.
 
 ## Assembler scope
 
-As mentioned above, we’ll go for a
-minimal solution for the presented problem, which means a minimal assembler. To
-determine the scope of that assembler, let’s try to see what `foo` would look
-like in NASM. You should already have an idea since it’s functionally
-equivalent to the `+` word we’ve already implemented in our baby Forth, with
-these differences:
+As mentioned above, we’ll go for a minimal solution for the presented problem,
+which means a minimal assembler. To determine the scope of that assembler,
+let’s try to see what `foo` would look like in NASM. You should already have an
+idea since it’s functionally equivalent to the `+` word we’ve already
+implemented in our baby Forth, with these differences:
 
 1. We’re in 32-bit mode, so register names have a `E` (for “extended”) prefix.
 2. All 16-bit references are upgraded to 32-bit. Whatever was 2 bytes in our
@@ -325,8 +325,10 @@ the operands is always “direct”. `reg` is the one.
 [prev]: 08-immediate.html
 [nextup]: 10-beast.html
 [dusk]: http://duskos.org/
+[usermode]: https://git.sr.ht/~vdupras/duskos/tree/master/item/usermode/README.md
+[deployments]: https://git.sr.ht/~vdupras/duskos-deployments
 [iter]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/iter.txt
-[todoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/bind.txt
+[bm]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/bm.txt
 [ged]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/text/ged.txt
 [duskdoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/index.txt
 [hal]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/hal.txt

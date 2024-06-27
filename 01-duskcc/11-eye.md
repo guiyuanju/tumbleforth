@@ -23,20 +23,21 @@ This task is of course trivial, but what is less trivial is to design the API
 for our C compiler. [My proposition][src] is this, which you can put in a
 new unit called `mycc.fs`:
 
-    ?f<< myasm.fs
-    ?f<< tok.fs
-    : err abort" CC error" ;
+    f<< myasm.fs
+    f<< tok.fs
+    : err abort"CC error" ;
     : expect ( tok str -- ) s= not if err then ;
-    : parseType ( -- ) nextt S" int" expect ;
+    : parseType ( -- ) nextt "int" expect ;
     : cc parseType tokstype ;
 
 This allows you to do:
 
+    f"foo.c" const file
     f<< mycc.fs
-    f" foo.c" cc
+    cc
 
 As you can see, the main entry point of our C compiler would be the word `cc`,
-which expects the `file` global to contain the C source to compile.
+which expects the `file` const to contain the C source to compile.
 
 At this stage, what `cc` would do is to check that the function return type is
 correct, then spit the rest of the file as unparsed tokens for debugging.
@@ -44,13 +45,8 @@ correct, then spit the rest of the file as unparsed tokens for debugging.
 If you modify `foo.c` to give `foo` another return type, you'll see that `cc`
 will correctly raise an error.
 
-Code wise, there are two words you haven't seen yet: `?f<<` and `s=`.
-
-`?f<<` loads the specified Forth source file only if it hasn't been loaded yet. 
-In Dusk, this is systematically used in units to document dependencies.
-
-`s= ( str1 str2 -- f )` compares two strings and return whether they have the
-same contents and length.
+`s= ( str1 str2 -- f )` which you haven't seen yet, compares two strings and
+return whether they have the same contents and length.
 
 ## Name
 
@@ -90,35 +86,34 @@ Our parser will handle an arbitrary number of arguments, all `int`s, and keep
 that list somewhere in memory so that we can map an identifier name to a `ESI`
 offset or `EAX`. The code looks like this:
 
-    ?f<< /lib/str.fs
     $100 const ARGSLEN
     create args ARGSLEN allot
     : parseArgs ( -- )
-      args nextt S" (" expect begin ( a )
-        parseType nextt over strmove s) nextt dup S" ," s= while ( a tok )
+      args nextt "(" expect begin ( a )
+        parseType nextt over strmove s) nextt dup "," s= while ( a tok )
         drop repeat ( a tok )
-      S" )" expect 0 swap c! ;
+      ")" expect 0 swap c! ;
     : cc parseType parseName parseArgs tokstype ;
 
 With these additions, our `cc` word will consume the arguments and create a
-structure defined by Dusk's ["str" library][str], the String List. That list is
-very simple, it's a list of strings that follow each other in memory, ended by a
-null string (a string with a 0 length field). You can vizualize that list by
-dumping the contents of `args` after having run `cc`:
+structure defined by Dusk's ["lib/str" library][lib/str], the String List. That
+list is very simple, it's a list of strings that follow each other in memory,
+ended by a null string (a string with a 0 length field). You can vizualize that
+list by dumping the contents of `args` after having run `cc`:
 
     args dump
     :0000d299 0161 0162 0000 0000 0000 0000 0000 0000 .a.b............
     ...
 
 Such a string list can easily be iterated upon and thus fulfills our
-requirement to map names to indexes. The "str" library has a word for this,
+requirement to map names to indexes. The `lib/str` library has a word for this,
 `sfind ( str list -- idx? f )` which returns the index of the specified string
 in the list. It has the same kind of dynamic stack effect as `cidx` presented
 in the previous article:
 
-    S" a" args sfind . . \ prints 10
-    S" b" args sfind . . \ prints 11
-    S" hello" args sfind . \ prints 0
+    "a" args sfind . . \ prints 10
+    "b" args sfind . . \ prints 11
+    "hello" args sfind . \ prints 0
 
 Memory-wise, you can see that I chose a static buffer for simplicity, with the
 tradeoff that it can only handle `ARGSLEN` bytes in its list. Parsing a
@@ -130,7 +125,7 @@ Code-wise, we have once again two new words, `s)` and `strmove`.
 address directly following its last character. This allows easy iteration of a
 string list.
 
-`strmove ( str dst -- )` is a utility wrapper around `move` and copies the
+`strmove ( str dst -- )` is a utility wrapper around `cmove` and copies the
 contents of `str`, including its length byte, to address `dst`.
 
 ## Body
@@ -141,22 +136,22 @@ C source of our `foo()` function compiled and then ran?
 
     : assert ( f -- ) not if err then ;
     : parseExpression ( -- ) 
-      nextt args sfind assert nextt S" +" expect
+      nextt args sfind assert nextt "+" expect
       nextt args sfind assert ( idx1 idx2 )
       ?swap 1 = assert 0 = assert ( )
       eax esi addr[], ;
     : argscnt ( -- cnt ) 0 args begin dup c@ while swap 1+ swap s) repeat drop ;
     : parseStatement ( -- )
-      nextt S" return" expect parseExpression nextt S" ;" expect
+      nextt "return" expect parseExpression nextt ";" expect
       esi argscnt 1- 4 * addri, ret, ;
-    : parseBody nextt S" {" expect parseStatement nextt S" }" expect ;
+    : parseBody nextt "{" expect parseStatement nextt "}" expect ;
     : cc parseType parseName parseArgs parseBody ;
 
-If you've been using the POSIX VM, now is the time to switch back to `make
-pcrun` because the POSIX VM can't run i386 code:
+If you've been using the POSIX VM, now is the time to switch back to i386
+Usermode or QEMU because the POSIX VM can't run i386 code:
 
+    f"foo.c" const file
     f<< mycc.fs
-    f" foo.c"
     cc
     42 54 foo . \ prints 96
     .S \ shows that there is no PS leak
@@ -233,4 +228,4 @@ comes with a few drawbacks, but results in a much simpler code.
 
 [src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/11-eye
 [prev]: 10-beast.html
-[str]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/str.txt
+[lib/str]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/str.txt
