@@ -74,80 +74,32 @@ points:
 
 ## Crossing the streams
 
-Our tokenizer needs to feed itself from some kind of stream. You *could* feed
-yourself directly from the main stream using the `in< ( -- c )` word. Here's an
-example usage:
+Our tokenizer needs to feed itself from some kind of stream. You can feed
+yourself directly from the main stream using the `in< ( -- c )` word. Here's
+an example usage:
 
     : foo in< emit ;
     foo A \ the A character is not interpreted by Forth, but by "foo"
 
-This could work, but you'll spend too much time copy/pasting C code around. A
-more convenient way would be to use Dusk's [File API][file], which itself rests
-upon the [IO API][io].
+But getting your C code from the input stream is a bit inconvenient, right? It's
+much better to get it from a file. It turns out that the input stream in Dusk
+is very flexible and this can easily be done. For example, `exec<<` can be used
+to call a word with its input stream "hijacked" with the contents of a specified
+file. For example:
 
-To try it, write your C file in Dusk's `fs/` directory under `foo.c` and then do
-this:
+    : spit begin in< dup -1 <> while emit repeat drop ;
+    ' spit exec<< foo.c
 
-    f"foo.c" const file
-    console file spit \ Spits the contents of the file to the console
-
-`console` is a global constant to a [IO][io] structure plugged into the
-keyboard and screen. `f"` yields an opened [File][file] structure which we
-record into a constant.
-
-`console` is not of a particular interest to us at the moment, so we'll set it
-aside, but `file` is. That constant we've just create points to a file structure
-through which filesystem access is possible. 
-
-Files obey I/O semantics which allows to seamlessly carry streams of bytes left
-and right. Any word from the `io/stream` unit can be called on `file`. Our
-tokenizer will be consuming the stream character by character, so the I/O
-method we'll want to use is `getc ( io -- c )`.
-
-The `getc` word yields the character at current stream position and then
-advances this position by 1. If the end of the stream has been reached, -1 is
-returned. Therefore, we can reimplement (badly), the `spit` word above thus:
-
-    f"foo.c" const file
-    : myspit ( -- )
-      begin ( ) file getc dup -1 <> while ( c ) emit repeat ( c ) drop ;
-    myspit
-
-You'll notice that if you call `myspit` twice, the second time doesn't print
-anything. That's because the file's position is at the end of it. To rewind it,
-you can do `0 file seek`.
+Will spit the entire contents of `foo.c` to the console.
 
 ## Tokenizer API
 
-What we'll want to build is a word that, when called, yields the next token, as
-a string, from `file`. If we've reached the end of the file, we yield zero.
-Let's call this word `nextt ( -- str-or-0 )` (for "next token").
+What we'll want to build is a word that, when called, yields the next token as
+a string. If we've reached the end of input, we yield zero. Let's call this
+word `nextt ( -- str-or-0 )` (for "next token").
 
-Let's start roughly and yield our stream line by line, leveraging `readline`:
-
-    f"foo.c" const file
-    : nextt ( -- a u ) file readline# ;
-    nextt rtype \ prints "int foo(int a, int b) {"
-    nextt rtype \ prints "    return a + b;"
-    nextt rtype \ prints "}"
-    nextt       \ Prints an error message as EOF is reached
-
-`readline#` yields a "range", which is very much like a string, but instead of
-having its length encoded as its first byte, we pass the address directly (as
-`a`) and supply the length (as `u`) through PS.
-
-So, that allows us to split our input a bit. Now, all we have to do is to
-refine the process until our goal is reached.
-
-## Splitting whitespace
-
-`readline` is a nice little trick to start out, but we'll need to do like we
-did in our baby Forth and accumulate characters into a buffer. We *could*
-imagine some kind of algorithm that yields substrings from the line yielded by
-`readline`, but we'd need to hold onto that line in between `nextt` calls
-*and* find a way to insert token lengths in there. Much more complicated than
-simply accumulating from characters, so let's do that. First, what's a
-whitespace? Let's start a new `tok.fs` unit with this utility:
+That will work a bit like word accumulation in our baby Forth.  First, what's
+a whitespace? Let's start a new `tok.fs` unit with this utility:
 
     : isWS? ( c -- f ) SPC <= ;
 
@@ -158,24 +110,23 @@ Then, all we need is a buffer and a loop:
     $40 const MAXTOKSZ \ maximum size for tokens
     create buf MAXTOKSZ 1+ allot
 
-    : tonws ( -- c ) begin ( ) file getc dup isWS? while drop repeat ;
+    : tonws ( -- c ) begin ( ) in< dup isWS? while drop repeat ;
     : nextt ( -- str-or-0 )
       buf 1+ tonws begin ( a c )
         dup isWS? not over -1 <> and while ( a c ) \ while not WS or EOF
-        swap c!+ file getc repeat ( a c )
+        swap c!+ in< repeat ( a c )
       drop ( a ) buf - 1- ( length )
       dup buf c! ( length ) if buf else 0 then ;
     : tokstype ( -- ) begin nextt ?dup while stype nl> repeat ;
 
 You now can print all tokens from `foo.fs` with:
 
-    f"foo.c" const file
     f<< tok.fs
-    tokstype
+    ' tokstype exec<< foo.c
 
 As with our baby Forth word accumulator, we have two loops in this code.
 
-The first one, `tonws`[^1] simply consumes the file until a non-whitespace is
+The first one, `tonws`[^1] simply consumes input until a non-whitespace is
 encountered. Because this loop requires us to read a non-whitespace character,
 we need the word to yield it so it can be used later.
 
@@ -185,7 +136,7 @@ implementations). It works in a similar manner, but allows the loop condition to
 be in the middle of the body, often simplifying it. For example, the same word
 with `begin..until` would look like this:
 
-    : tonws ( -- c ) begin file getc dup isWS? if drop 0 else 1 then until ;
+    : tonws ( -- c ) begin in< dup isWS? if drop 0 else 1 then until ;
 
 The second loop, within `nextt` itself, is the main accumulating loop. We see
 that the loop begins with `buf+1` as a starting address, the `+1` begin for
@@ -239,9 +190,8 @@ about in `isSym?` is `f`, we conditionally drop the `i`.
 
 For the second challenge, we could save the last character into a variable
 instead of dropping it and, on the following `nextt` call, pick it up instead
-of calling `getc`, but since we're dealing with a file, we can also rewind the
-file's position by 1 character, which has the same effect. This is what we do
-with `file pos 1- file seek`.
+of calling `in<`, but that's a bit heavy. We have a much better alternative:
+`stepback ( -- )`. It "cancels" the previous `in<` call.
 
 For the third challenge, we need to make a symbol check before the loop to
 handle this case and not enter the loop when we encounter it.
@@ -253,8 +203,8 @@ This could give use a `nextt` that looks like this:
       buf 1+ tonws ( a c )
       dup isSym? if swap c! 1 else begin ( a c )
           dup boundary? not while ( a c )
-          swap c!+ file getc repeat ( a c )
-        drop file pos 1- file seek ( a )
+          swap c!+ in< repeat ( a c )
+        drop stepback ( a )
         buf - 1- then ( length )
       dup buf c! ( length ) if buf else 0 then ;
 
@@ -265,19 +215,20 @@ With this new code, `tokstype` will spit the right tokens.
 Does this mean we're finished? Not yet because our tokenizer has one big
 problem:
 
-    f"foo.c" const file
     f<< tok.fs
-    nextt nextt stype stype
+    nextt foo
+    nextt bar
+    stype stype
 
-*What?* twice the second token? Yup. That's because we use a static buffer.
-Calling `nextt` always overwrites the previous result.
+*What?* twice `bar`? Yup. That's because we use a static buffer.  Calling
+`nextt` always overwrites the previous result.
 
 The parser will often have to keep a handful of tokens in memory at once and
 juggle with them a little bit, so this won't do.
 
 To solve this problem, we're going to use the "string pool" of [lib/str][].
 That pool is a rolling buffer. Adding stuff to the pool increases its internal
-pointer and, when it reaches its end, it rolls back to its beginning.  It has
+pointer and, when it reaches its end, it rolls back to its beginning. It has
 the advantage of being simple to use because we never have to free what we
 allocate. The drawback is that these memory areas can only be used as temporary
 values. If you need to hold onto them, you need to copy them into a more
@@ -314,6 +265,5 @@ foo.c. Because our tokenizer is minimal, we can afford to stay simple.
 [prev]: 09-dusktillc.html
 [upnext]: 11-eye.html
 [litdoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/lit.txt
-[io]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/io/stream.txt
 [file]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/fs/core.txt
 [lib/str]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/str.txt

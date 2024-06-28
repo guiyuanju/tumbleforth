@@ -23,3 +23,4 @@ create args ARGSLEN allot
   esi argscnt 1- 4 * addri, ret, ;
 : parseBody nextt "{" expect parseStatement nextt "}" expect ;
 : cc parseType parseName parseArgs parseBody ;
+: cc<< ['] cc exec<< ;

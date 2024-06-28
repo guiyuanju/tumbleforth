@@ -59,9 +59,13 @@ assembler.
 
 ## Pitching your tent at Dusk
 
-Let’s prepare our stuff. First, make sure that you can run the i386 version of
-Dusk. If you're on an Intel CPU on a host OS that allows [usermode
-Dusk][usermode] to run, it's the best option. Run the dusk-curses flavor.
+Let’s prepare our stuff. First of all, this part of the story arc was written
+with Dusk v8 as a reference. If you use another version, snippets might not
+work.
+
+Then, make sure that you can run the i386 version of Dusk. If you're on an
+Intel CPU on a host OS that allows [usermode Dusk][usermode] to run, it's the
+best option. Run the dusk-curses flavor.
 
 Otherwise, your other option would be emulating a PC with QEMU. This can be
 done easily through the [Dusk deployments][deployments] package.

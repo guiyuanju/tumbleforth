@@ -29,12 +29,12 @@ new unit called `mycc.fs`:
     : expect ( tok str -- ) s= not if err then ;
     : parseType ( -- ) nextt "int" expect ;
     : cc parseType tokstype ;
+    : cc<< ['] cc exec<< ;
 
 This allows you to do:
 
-    f"foo.c" const file
     f<< mycc.fs
-    cc
+    cc<< foo.c
 
 As you can see, the main entry point of our C compiler would be the word `cc`,
 which expects the `file` const to contain the C source to compile.
@@ -150,9 +150,8 @@ C source of our `foo()` function compiled and then ran?
 If you've been using the POSIX VM, now is the time to switch back to i386
 Usermode or QEMU because the POSIX VM can't run i386 code:
 
-    f"foo.c" const file
     f<< mycc.fs
-    cc
+    cc<< foo.c
     42 54 foo . \ prints 96
     .S \ shows that there is no PS leak
 
