@@ -1,8 +1,8 @@
 # [Tumble Forth](/): Do Look Up
 
-[We have a bare bone I/O loop][prev] that sure is simple, but that really doesn’t do much. What
-about triggering a first explosion of possibilities by combining it with
-another concept? This time, it’s going to be the Dictionary.
+[We have a bare bone I/O loop][prev] that sure is simple, but that really
+doesn’t do much. What about triggering a first explosion of possibilities by
+combining it with another concept? This time, it’s going to be the Dictionary.
 
 ## The Dictionary
 
@@ -12,6 +12,8 @@ that each new element is added on top of the previously added element and that
 iteration is done starting from the last element. By “executable”, I mean that
 the payload is meant to be executed, the meaning of which depending on our
 execution model[^1].
+
+[ll]: https://en.wikipedia.org/wiki/Linked_list
 
 The structure of the dictionary differs from Forth to Forth, but here’s the one
 we’ll use:
@@ -144,7 +146,21 @@ to touch it again.
 
 Other notable changes to the code that were made is to switch, in `spitchar`,
 from `INT10H AH=0E` to `INT10H AH=09` so that we can have colors. This comes at
-the cost of having to maintain a cursor position[^5].
+the cost of having to maintain a cursor row/col position.
+
+Along with that comes a `newline` routine. This routine assumes a 80x24 grid.
+It resets `col` to 0 and increase `row` by 1, wrapping around 24 using the
+`div` instruction in its 8-bit form.
+
+`div` is worth a special mention. Along with `mul`, it has a peculiar behavior.
+First of all, it always has `AX` (or `AL` in 8-bit) as a destination. NASM
+requires us to not specify it at all, but it's there all right. It also doesn't
+have an immediate form, which means we need to load our divisor in a register.
+We picked `CL`.
+
+However, we're not interested in the result of the division but its modulo!
+`div` supplies both. In its 8-bit form, the one we use in `div cl`, `AL` gets
+the division result and `AH` gets the modulo.
 
 I also added a new `strlen` routine to compute the length of a null-terminated
 string. It also uses a fancy instruction, `scasb`, which operates a bit like
@@ -175,22 +191,19 @@ bet we will!)
 Interesting little explosion right? That’s only the beginning! In the next
 article, we’ll introduce the Parameter Stack along with number parsing
 routines, making our interpret loop complete. This will make our system
-operator[^6] much more powerful.
+operator[^5] much more powerful.
 
 *[Next: A tale of two stacks][nextup]*
+
 [^1]: More on that subject later, but for now, because all we have are words
 that contain a payload in the form of native code, “executing” means “calling”.
 [^2]: With the “entry” being the address to the linked list element.
 [^3]: Oh no! another meaning for “word”! This time, we mean a 16-bit number.
 [^4]: The D flag, for “direction”.
-[^5]: That wasn’t planned. I hadn’t noticed, while writing the other article,
-that my “BL” parameter was ignored by “INT10H AH=0E”. But my example is
-centered around colors!
-[^6]: That’s what I like to call the “user” of a system as cool as Forth. The
+[^5]: That’s what I like to call the “user” of a system as cool as Forth. The
 word “user” really doesn’t convey how intensely the creativity of the person at
 the keyboard is being solicited. You’re like Tank in the Matrix!
 
 [src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/05-dolookup
 [prev]: 04-wordsshell.html
 [nextup]: 06-taletwostacks.html
-[ll]: https://en.wikipedia.org/wiki/Linked_list

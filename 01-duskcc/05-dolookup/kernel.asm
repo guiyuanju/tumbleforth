@@ -12,12 +12,14 @@ loop:
 	jz .wordnotfound
 	add bp, 3
 	call bp
+	call newline
 	jmp loop
 .wordnotfound:
 	mov di, curword
 	call printmsg
 	mov di, .wordnotfoundmsg
 	call printmsg
+	call newline
 	jmp loop
 .wordnotfoundmsg: db ' word not found!', 0
 
@@ -32,8 +34,9 @@ strlen:		; in: di=null-terminated string out: cx=len
 spitchar:	; al=char
 	mov ah, 0x02	; Function: write char at pos
 	mov bh, 0		; page number
-	mov dx, [pos]
-	inc word [pos]
+	mov dl, [col]
+	mov dh, [row]
+	inc word [col]
 	int 0x10
 	mov ah, 0x09	; Function: write char at pos
 	mov bl, [color]
@@ -41,12 +44,21 @@ spitchar:	; al=char
 	int 0x10
 	ret
 
+newline:	; we assume a 80x24 grid
+	mov byte [col], 0
+	mov al, [row]
+	inc al
+	mov cl, 24
+	div cl
+	mov [row], ah
+	ret
+
 printmsg:	; di=null-terminated msg
 	mov al, [di]	; dereference msg pointer
 	inc di
 	cmp al, 0
 	jnz .nonzero
-	ret				; zero? we're finished, return
+	ret		; zero? we're finished, newline then return
 .nonzero:
 	call spitchar
 	jmp printmsg
@@ -96,7 +108,8 @@ dictfind:	; in: dx=name bx=namelen out: bp=entry-or-0
 
 ; Variables
 color: db 0xf	; white
-pos: dw 0
+col: db 0
+row: db 0
 curword: times 0x40 db 0
 
 ; Dictionary

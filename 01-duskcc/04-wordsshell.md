@@ -2,17 +2,16 @@
 
 [Now that we have a bootloader][prev], we have enough breathing space for a
 powerful system. What shall it be? A popular first system is a [BASIC
-interpreter][basic].  An advantage of BASIC is that you already know how you’d
+interpreter][basic]. An advantage of BASIC is that you already know how you’d
 go about implementing it, it’s intuitive. It’s also genuinely simple to
 implement.
 
-The problem
-with BASIC is that it can’t climb very high in the abstraction ladder. Code
-quickly develop into a spaghetti mess as it grows more complex. It’s not
-realistic to imagine a C compiler developed in BASIC[^1].
+The problem with BASIC is that it can’t climb very high in the abstraction
+ladder. Code quickly develop into a spaghetti mess as it grows more complex.
+It’s not realistic to imagine a C compiler developed in BASIC[^1].
 
 But the naive simplicity of the concept is enticing, I understand if you’re
-aching to implement one.  I’ll wait…
+aching to implement one. I’ll wait...
 
 Back yet? Alright, now let’s write a Forth.
 
@@ -71,15 +70,14 @@ accumulate those characters into a word. When that word is finished being
 accumulated, we can go to step 2 in the interpret loop. For now, we don’t have
 a step 2, so we’ll just print the word.
 
-The rule for parsing words
-in Forth is simple: whitespaces are words boundaries. Therefore, the parsing
-process is:
+The rule for parsing words in Forth is simple: whitespaces are words
+boundaries. Therefore, the parsing process is:
 
 1. Discard all whitespace characters (<= 0x20).
 2. Accumulate characters as long as they’re not whitespaces.
 3. Stop the loop when a whitespace is encountered.
 
-You have a working loop! … for a certain definition of “working”. Being
+You have a working loop! ... for a certain definition of “working”. Being
 directly wired to the keyboard, without any line editing mechanism, makes the
 system very difficult to use. But for now, this will have to do because it will
 be a while before we add a line buffer.
@@ -138,8 +136,9 @@ input from keyboard into words and spits it to screen.
 double).
 2. Map some words to routines. If names match, the corresponding routine is
 executed instead of the name being merely printed.
+3. What about separating words by lines (you want to spit `0x0d`, then `0x0a`)?
 
-*If you’re having difficulties keeping up the pace, let me know.* 
+*If you’re having difficulties keeping up the pace, let me know.*
 
 ## Up next
 

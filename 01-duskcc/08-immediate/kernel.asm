@@ -58,6 +58,7 @@ loop:
 	jz wordnotfound
 	add bx, 3
 	call bx
+	call newline
 	jmp loop
 
 wordnotfound:
@@ -65,6 +66,7 @@ wordnotfound:
 	call printmsg
 	mov di, .msg
 	call printmsg
+	call newline
 	jmp loop
 .msg: db ' word not found!', 0
 
@@ -80,14 +82,24 @@ spitchar:	; in: al=char preserves: bx
 	push bx
 	mov ah, 0x02	; Function: write char at pos
 	mov bh, 0		; page number
-	mov dx, [pos]
-	inc word [pos]
+	mov dl, [col]
+	mov dh, [row]
+	inc word [col]
 	int 0x10
 	mov ah, 0x09	; Function: write char at pos
 	mov bl, [color]
 	mov cx, 1		; repetitions
 	int 0x10
 	pop bx
+	ret
+
+newline:	; we assume a 80x24 grid
+	mov byte [col], 0
+	mov al, [row]
+	inc al
+	mov cl, 24
+	div cl
+	mov [row], ah
 	ret
 
 spitspc:
@@ -231,7 +243,8 @@ condbr:
 dictionary: dw lastentry
 here: dw herestart
 color: db 0xf	; white
-pos: dw 0
+col: db 0
+row: db 0
 curword: times 0x40 db 0
 
 ; Dictionary
@@ -275,9 +288,9 @@ defword 'color!', 6		; colornum --
 	mov [color], al
 	ret
 
-defword 'pos!', 4		; newpos --
+defword 'row!', 4		; newrow --
 	pspop ax
-	mov [pos], ax
+	mov [row], al
 	ret
 
 defword 'dup', 3	; a -- a a
