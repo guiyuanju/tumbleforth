@@ -1,0 +1,16 @@
+image: alpine/edge
+oauth: pages.sr.ht/PAGES:RW
+packages:
+- hut
+- make
+- py3-markdown
+environment:
+  site: tumbleforth.hardcoded.net
+tasks:
+- package: |
+    cd $site
+    make
+    tar -czf site.tar.gz index.html main.css 01-duskcc
+- upload: |
+    cd $site
+    hut pages publish -d $site site.tar.gz
