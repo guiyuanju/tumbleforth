@@ -8,9 +8,9 @@ environment:
   site: tumbleforth.hardcoded.net
 tasks:
 - package: |
-    cd $site
+    cd tumbleforth
     make
     tar -czf site.tar.gz index.html main.css 01-duskcc
 - upload: |
-    cd $site
+    cd tumbleforth
     hut pages publish -d $site site.tar.gz
