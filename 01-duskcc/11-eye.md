@@ -12,6 +12,8 @@ four main parts:
 3. arguments
 4. body
 
+[prev]: 10-beast.html
+
 ## Return type
 
 Because our function involves only one type, this part of the parsing is
@@ -20,11 +22,8 @@ hardcode for the `int` type. Therefore, all we need to do is to consume the
 token and assert that it's `int`.
 
 This task is of course trivial, but what is less trivial is to design the API
-for our C compiler. [My proposition][src] is this, which you can put in a
-new unit called `mycc.fs`:
+for our C compiler. We can begin by adding this to `mycc.fs`:
 
-    f<< myasm.fs
-    f<< tok.fs
     : err abort"CC error" ;
     : expect ( tok str -- ) s= not if err then ;
     : parseType ( -- ) nextt "int" expect ;
@@ -33,16 +32,16 @@ new unit called `mycc.fs`:
 
 This allows you to do:
 
-    f<< mycc.fs
+    ( load mycc.fs )
     cc<< foo.c
 
-As you can see, the main entry point of our C compiler would be the word `cc`,
-which expects the `file` const to contain the C source to compile.
+As you can see, the main entry point of our C compiler would be the word `cc<<`,
+which executes `cc` with the contents of the specified file as an input stream.
 
-At this stage, what `cc` would do is to check that the function return type is
+At this stage, what `cc<<` would do is to check that the function return type is
 correct, then spit the rest of the file as unparsed tokens for debugging.
 
-If you modify `foo.c` to give `foo` another return type, you'll see that `cc`
+If you modify `foo.c` to give `foo` another return type, you'll see that `cc<<`
 will correctly raise an error.
 
 `s= ( str1 str2 -- f )` which you haven't seen yet, compares two strings and
@@ -128,6 +127,8 @@ string list.
 `strmove ( str dst -- )` is a utility wrapper around `cmove` and copies the
 contents of `str`, including its length byte, to address `dst`.
 
+[lib/str]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/str.txt
+
 ## Body
 
 We've now reached the crucial point of our process where we can finally answer
@@ -147,10 +148,9 @@ C source of our `foo()` function compiled and then ran?
     : parseBody nextt "{" expect parseStatement nextt "}" expect ;
     : cc parseType parseName parseArgs parseBody ;
 
-If you've been using the POSIX VM, now is the time to switch back to i386
-Usermode or QEMU because the POSIX VM can't run i386 code:
+Which allows us to:
 
-    f<< mycc.fs
+    ( load mycc.fs )
     cc<< foo.c
     42 54 foo . \ prints 96
     .S \ shows that there is no PS leak
@@ -161,8 +161,8 @@ expression contains both argument indexes 0 and 1 regardless of the order.
 
 The rest of the code is usage of the i386 assembler you've written yourself.
 
-So this is it! it's done! *Mission Accomplished!* as they say in America with
-much fanfare.
+So [this is it][src]! it's done! *Mission Accomplished!* as they say in America
+with much fanfare.
 
 Of course, this parsing code only works for a tiny subset of the C language. It
 can't:
@@ -202,6 +202,8 @@ assembler.
 ... and so on. But these improvements and the ones that follow are deep subjects
 and need separate story arcs.
 
+[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/11-eye
+
 ## Conclusion
 
 We've reached the end of this story arc by answering the initial question, that
@@ -224,7 +226,3 @@ subjects further, which we'll do in further story arcs.
 generation, using an Abstract Syntax Tree representation of the code in between.
 We don't (DuskCC doesn't either). We generate code directly as we parse. It
 comes with a few drawbacks, but results in a much simpler code.
-
-[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/11-eye
-[prev]: 10-beast.html
-[lib/str]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/str.txt

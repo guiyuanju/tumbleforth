@@ -13,14 +13,16 @@ conventions, with a few caveats:
 3. There is no `HEX/DEC` mode. Hexadecimal literals are prefixed with `$`, like
 in `$1234abcd`. There is also support for character literals like `‘X’`.
 Printing a literal in hexadecimal is done with the `.x` word.
-4. `DO..LOOP` changes to `for2..next` because Dusk has [fancy support for
-iterators][iter].
-5. `VARIABLE` changes to `value` through [Big Moustache][bm].
-6. The [text editor][ged] is completely different.
+4. The [text editor][ged] is completely different.
 
 You can of course read [Dusk’s documentation][duskdoc] which will tell you all
 you need to know, but you don’t have to. Your knowledge from having read
 Starting Forth will be enough, I’ll fill you in as needed.
+
+[prev]: 08-immediate.html
+[dusk]: http://duskos.org/
+[ged]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/text/ged.txt
+[duskdoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/index.txt
 
 ## Dawn of a new world
 
@@ -60,28 +62,76 @@ assembler.
 ## Pitching your tent at Dusk
 
 Let’s prepare our stuff. First of all, this part of the story arc was written
-with Dusk v8 as a reference. If you use another version, snippets might not
+with Dusk v19 as a reference. If you use another version, snippets might not
 work.
 
-Then, make sure that you can run the i386 version of Dusk. If you're on an
+Then, make sure that you can run the x86 version of Dusk. If you're on an
 Intel CPU on a host OS that allows [usermode Dusk][usermode] to run, it's the
-best option. Run the dusk-curses flavor.
+best option. However, building it is a bit tricky because you have the force
+the i386 mode, which involves complexity. Refer to [the README][usermode].
 
 Otherwise, your other option would be emulating a PC with QEMU. This can be
-done easily through the [Dusk deployments][deployments] package.
+done easily through the [PC deployment][pcdeploy] package.
 
-For this to work, you'll need both QEMU and [mtools][] installed. Then, go in
-the pc-piix subfolder and run make emul.
+For this to work, you'll need QEMU. Then, go in the `deploy/pc` subfolder and
+run `make clean emul`.
 
-For this story arc, we’ll make the filesystem root our workspace. We’ll write
-our work in files at the root filesystem and then load them in Dusk. Let’s test
-that this works by creating a file called `myasm.fs` in the `fs/` subfolder in
-Dusk’s source code, with this content:
+For this story arc, we'll need to work on a file that is ran by Dusk. You can
+create it now. Let's call it `mycc.fs`, in which we'll put this test contents:
 
     ."Hello Dusk!\n"
 
-Then, run Dusk and at prompt, type `”f<< myasm.fs”`. You get the message? Good!
-We’re ready to build our barebone i386 assembler.
+In the following articles, we'll refer to "loading" `mycc.fs`. Depending on
+whether you're on Usermode or QEMU, this means two different things.
+
+[usermode]: https://git.sr.ht/~vdupras/duskos/tree/master/item/usermode/README.md
+[pcdeploy]: https://git.sr.ht/~vdupras/duskos/tree/master/item/deploy/pc/README.md
+
+### Usermode
+
+Loading a file in usermode is convenient. You use the `-f` flag. For example,
+if you run:
+
+	./dusk -f mycc.fs -p
+
+You'll get a Dusk OS prompt, but before that prompt, you'll see "Hello Dusk!".
+This means that Dusk has loaded the specified file, then continued on with the
+prompt (without the `-p` flag, it quits).
+
+If you type a few commands in the prompt, you'll notice that your commands are
+echoed twice. To avoid this, you need to set your TTY in raw mode:
+
+	stty -icanon -echo min 0
+
+But this makes your shell prompt not echo anything. What you need to do is to
+wrap your Dusk invocation like this:
+
+	stty -icanon -echo min 0; ./dusk ; stty icanon echo
+
+... or you can live with the double echoing. That works too...
+
+### PC deployment under QEMU
+
+Loading `mycc.fs` isn't as convenient under QEMU as it is under Usermode. The
+brutal way of doing so is to copy `mycc.fs` in the `fs/` directory and then
+run `make clean emul` in `deploy/pc`. Loading the file can then be done by
+typing:
+
+	f<< mycc.fs
+
+However, that means that every change in your file requires a full rebuild of
+the PC image. That's a bit time consuming. What you can do instead is to use
+[mtools][] to copy `mycc.fs` in the image:
+
+	mcopy -i pc.img mycc.fs ::
+
+Then, run `make emul` (without the `clean` so there's no rebuild) and run
+`f<< mycc.fs`.
+
+So, you see that "Hello Dusk!"? Good! We’re ready to build our barebone i386
+assembler.
+
+[mtools]: https://www.gnu.org/software/mtools/
 
 ## Assembler scope
 
@@ -129,6 +179,9 @@ In NASM, this would look like:
 This would mean that to compile `foo`, our assembler would only need two
 instructions, `add` and `ret`. Should be easy!
 
+[brad]: https://www.bradrodriguez.com/papers/moving1.htm
+[hal]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/hal.txt
+
 ## i386 encoding
 
 Alright, let’s get started.  First, we need a reference.  [“Intel 80386
@@ -153,7 +206,7 @@ Why `”ret,”` instead of `”ret”`? To indicate that the effect of this wor
 
 That assembler can now create its first word:
 
-    f<< myasm.fs
+    ( load mycc.fs )
     code nothing ret,
 
 You can now call `nothing` and see that it does nothing. To be sure, you could
@@ -165,6 +218,8 @@ that it doesn’t go in compilation mode. This means that words we call
 afterwards are interpreted. The result of the snippet above is thus to create
 an empty `“nothing”` dictionary entry, followed by `C3`. You can verify this
 with `“‘ nothing dump”`.
+
+[i386ref]: https://css.csail.mit.edu/6.858/2014/readings/i386.pdf
 
 ## i386 modr/m
 
@@ -299,11 +354,15 @@ compiler, when comes the time of generating the code.
 
 *The source code for our toy assembler can be [downloaded here][src]*
 
+[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/09-dusktillc
+
 ## Going further
 
 We won't go further, assembler-wise, in this story arc. If you wish to explore
 this subject further, I recommend you a [good tool to help you visualize x86
 encoding][x86enc]. Then, you can of course take a look at Dusk's i386 assembler.
+
+[x86enc]: https://www-user.tu-chemnitz.de/~heha/hsn/chm/x86.chm/x86.htm
 
 ## Up next
 
@@ -311,6 +370,8 @@ In the next article, we’ll set aside our shiny new assembler for a while as we
 tackle the first part of a C compiler by building a tokenizer.
 
 *[Next: Feeding the beast][nextup]*
+
+[nextup]: 10-beast.html
 
 [^1]: I ignore special cases for simplicity reasons and because we won’t use
 them in this story arc.
@@ -324,19 +385,3 @@ the logic. In i386, it’s impossible to have an instruction with two “mod”
 operands. For example, `“add [esi], [eax]”` is impossible. Therefore, one of
 the operands is always “direct”. `reg` is the one.
 [^5]: Let’s ignore the imm8 optimization for now.
-
-[src]: https://git.sr.ht/~vdupras/tumbleforth/tree/master/item/01-duskcc/09-dusktillc
-[prev]: 08-immediate.html
-[nextup]: 10-beast.html
-[dusk]: http://duskos.org/
-[usermode]: https://git.sr.ht/~vdupras/duskos/tree/master/item/usermode/README.md
-[deployments]: https://git.sr.ht/~vdupras/duskos-deployments
-[iter]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/iter.txt
-[bm]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/bm.txt
-[ged]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/text/ged.txt
-[duskdoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/index.txt
-[hal]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/hal.txt
-[brad]: https://www.bradrodriguez.com/papers/moving1.htm
-[i386ref]: https://css.csail.mit.edu/6.858/2014/readings/i386.pdf
-[x86enc]: https://www-user.tu-chemnitz.de/~heha/hsn/chm/x86.chm/x86.htm
-[mtools]: https://www.gnu.org/software/mtools/

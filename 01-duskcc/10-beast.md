@@ -19,11 +19,7 @@ hardly enough to be worth a whole article. However, to build this API, we'll
 need to leverage mechanisms in Dusk that are not trivial and this article will
 walk you through them.
 
-The logic we build in this article is CPU independent. Unlike the previous
-article, it's not required to run Dusk with `make pcrun`, `make run` will also
-work. It's a bit more convenient to use under POSIX because it's faster to build
-and you can paste text in the terminal. It will pick up files in the `fs`
-subfolder in the same way as `make pcrun`.
+[prev]: 09-dusktillc.html
 
 ## Strings
 
@@ -47,8 +43,10 @@ Dusk doesn't bother with implementing `strlen`, as it's exactly the same as
 `c@`. It's also frequent to use strings with `c@+ ( addr -- addr+1 c )` to
 process strings. Example:
 
-    : foo ( str -- ) c@+ for ( a ) c@+ emit next ( a ) drop ;
+    : foo ( str -- ) c@+ 0 do ( a ) c@+ emit loop ( a ) drop ;
     "hello" foo \ prints "hello", exactly like the "stype" word
+
+[litdoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/lit.txt
 
 ## Stack comments
 
@@ -92,6 +90,9 @@ file. For example:
 
 Will spit the entire contents of `foo.c` to the console.
 
+Unlike `mycc.fs`, your `foo.c` file has to live in Dusk's filesystem. Therefore,
+you need to copy it in the `fs/` directory and rebuild Dusk.
+
 ## Tokenizer API
 
 What we'll want to build is a word that, when called, yields the next token as
@@ -99,7 +100,7 @@ a string. If we've reached the end of input, we yield zero. Let's call this
 word `nextt ( -- str-or-0 )` (for "next token").
 
 That will work a bit like word accumulation in our baby Forth.  First, what's
-a whitespace? Let's start a new `tok.fs` unit with this utility:
+a whitespace? Let's begin a tokenizer in `mycc.fs` with this utility:
 
     : isWS? ( c -- f ) SPC <= ;
 
@@ -121,7 +122,7 @@ Then, all we need is a buffer and a loop:
 
 You now can print all tokens from `foo.fs` with:
 
-    f<< tok.fs
+    ( load mycc.fs )
     ' tokstype exec<< foo.c
 
 As with our baby Forth word accumulator, we have two loops in this code.
@@ -215,7 +216,7 @@ With this new code, `tokstype` will spit the right tokens.
 Does this mean we're finished? Not yet because our tokenizer has one big
 problem:
 
-    f<< tok.fs
+    ( load mycc.fs )
     nextt foo
     nextt bar
     stype stype
@@ -241,6 +242,8 @@ newly allocated area.
 
 That's it! we have a functional tokenizer that will be good enough for `foo.c`!
 
+[lib/str]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/str.txt
+
 ## Exercises
 
 1. Did you notice that we don't check for `buf` overflow? How would you go about
@@ -256,14 +259,10 @@ In the [next and last chapter][upnext] of this story arc, we build a parser
 and, with the help of the assembler and tokenizer, will be able to compile the
 `foo` function to an executable i386 word!
 
+[upnext]: 11-eye.html
+
 [^1]: To non-whitespace
 [^2]: which is *not* a whitespace because all numbers in Dusk are unsigned. So
 `-1 SPC <=` is false.
 [^3]: I know, some symbols in C contain more than one character, but not in
 foo.c. Because our tokenizer is minimal, we can afford to stay simple.
-
-[prev]: 09-dusktillc.html
-[upnext]: 11-eye.html
-[litdoc]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/usage/lit.txt
-[file]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/fs/core.txt
-[lib/str]: https://git.sr.ht/~vdupras/duskos/tree/master/item/fs/doc/lib/str.txt
