@@ -1,6 +1,8 @@
-BITS 16
-org 0x500
-	mov ah, 0x13	; Function: Write string
+	BITS 16
+	org 0x500
+	mov ax, 0x0700 ; clean the screen
+	int 0x10
+	mov ah, 0x13 ; Function: Write string
 	mov al, 0		; write mode: don't update cursor
 	mov bh, 0		; page number
 	mov bl, 0xf		; color: white
@@ -11,4 +13,4 @@ org 0x500
 	int 0x10
 loop:	jmp loop
 msg:
-  db 'Hello Bootloaded World!'
+	db 'Hello Bootloaded World!'
